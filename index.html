@@ -4,6 +4,8 @@
 
 .wb-version-chip{font-size:11px;color:#b8d9ee;border:1px solid #3b6686;background:#243947;border-radius:5px;padding:5px 8px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}.wb-version-chip[hidden]{display:none}@media(max-width:850px){.wb-version-chip{max-width:95px;font-size:10px;padding:5px}}
 
+.wb-footer{grid-template-columns:minmax(0,1fr) auto auto auto}#wb-build{color:#acc4d6;font-variant-numeric:tabular-nums}@media(max-width:850px){.wb-footer{grid-template-columns:minmax(0,1fr) auto auto}}@media(max-width:520px){#wb-storage{display:none}.wb-footer{grid-template-columns:minmax(0,1fr) auto}}
+
 /* Design workspace only: preserve outer shell and use a task-oriented drafting surface. */
 .wb-design{--dk:#182129;--panel:#222c35;--edge:#394956;--text:#e8edf0;--mute:#a8bac7;--blue:#77c6ff;--mint:#87e4c4;color:var(--text);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:520px;height:100%;background:var(--dk);font:inherit;contain:layout}
 .wb-design *{box-sizing:border-box}
@@ -49,6 +51,40 @@
 .mat-fit-caption{display:block;color:#cad5e0;margin-top:4px}.mat-fit-detail{margin:5px 0 0!important;padding:4px 0 0!important;border-color:#667282!important}.mat-fit-detail summary{font-size:11px!important;min-height:18px!important;font-weight:500!important;color:#a9d9f4}
 
 .mat-header-actions{display:flex;flex-direction:column;gap:3px;flex:none}.mat-header-actions button{font-size:11px;min-height:25px;padding:3px 6px}.mat-id-tools{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;padding:0 9px 7px}.mat-id-tools label{flex:1;margin:0;min-width:120px}.mat-id-tools button{flex:none}.mat-id-tools small{flex-basis:100%;font-size:10px;color:#aebbc9;line-height:1.3}.mat-knownOffer{padding-top:5px}.mat-knownOffer small{color:#bac8d6;font-size:11px}.mat-knownOffer button{width:100%;margin-top:4px}
+
+/* Resizable Glass docks: one local arrangement, separate from the design itself. */
+.wb-materials{display:flex;flex-direction:column;gap:0;overflow:hidden;height:100%;min-height:0}
+.mat-dockbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 10px;border-bottom:1px solid #435363;background:#252d36!important;flex:0 0 auto;min-height:39px}
+.mat-dock-label{color:#b8ccdb;font-size:12px;font-weight:600;margin-right:4px}
+.mat-dockbar button{min-height:28px;padding:3px 9px;border:1px solid #53616f;font-size:12px;white-space:nowrap}
+.mat-dockbar .mat-dock-toggle[aria-pressed=true]{background:#2c485d;border-color:#72a7c8;color:#f1f7ff}
+.mat-dockbar .mat-dock-toggle[aria-pressed=false]{background:#20262e;color:#aebcc8}
+.mat-dock-reset{margin-left:auto}
+.mat-dock{position:relative;min-height:0;min-width:0;display:flex;flex:1;overflow:hidden;background:#161c22!important}
+.mat-dock[data-empty=true]::after{content:'All panels hidden. Use the Panels toolbar to reopen them.';display:block;margin:auto;color:#b5c6d5;padding:25px;text-align:center}
+.mat-dock>.mat-library,.mat-dock>.mat-center,.mat-dock>.mat-details{background:var(--panel,#222831);min-width:0;min-height:0;flex:0 0 auto;overflow:hidden}
+.mat-dock>.mat-center{display:flex;flex-direction:column;min-height:0}
+.mat-layout-view,.mat-pane-list{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:#1b2028}
+.mat-layout-view{flex:1 1 auto}.mat-layout-view .mat-preview{min-height:0;flex:1}
+.mat-pane-list{flex:0 0 auto;background:#222831;overflow:auto}.mat-layout-view[hidden]~.mat-pane-list{flex:1 1 auto}
+.mat-list-heading{padding:6px 10px;align-items:center}.mat-list-heading h2{font-size:13px;margin:0}
+.mat-pane-list .mat-selection{border-top:0;flex-wrap:wrap;gap:5px}.mat-pane-list .mat-panes{max-height:none;min-height:60px;overflow:auto;flex:1;align-content:start}
+.mat-dock-hide{flex:0 0 auto;min-width:26px;min-height:26px!important;padding:0 5px!important;font-size:20px;line-height:1.1;color:#c4d5df;align-self:flex-start;border-color:transparent;background:transparent}
+.mat-dock-hide:hover{background:#394b5c;border-color:#66849e}
+.mat-dock .mat-heading{flex-wrap:wrap;align-items:flex-start}.mat-dock .mat-heading>div:first-child{flex:1;min-width:0}
+.mat-dock .mat-header-actions{flex-direction:row;flex-wrap:wrap;flex:0 1 auto;order:3;width:100%}
+.mat-dock .mat-header-actions button{min-height:24px}
+.mat-dock-separator{display:flex;align-items:center;justify-content:center;background:#35424e;color:#7998b0;touch-action:none;user-select:none;flex:none;z-index:1;position:relative;outline:none}
+.mat-dock-v{width:6px;cursor:col-resize}.mat-dock-h{height:6px;cursor:row-resize}
+.mat-dock-separator::after{content:'';background:currentColor;border-radius:2px;opacity:.75}
+.mat-dock-v::after{width:2px;height:34px}.mat-dock-h::after{height:2px;width:34px}
+.mat-dock-separator:hover,.mat-dock-separator:focus-visible{background:#4385b8;color:#fff;outline:2px solid #95d4fa;outline-offset:-2px}
+.mat-dock.mat-dragging{user-select:none}.mat-dock.mat-dragging *{user-select:none!important}
+.mat-dock.mat-stacked{display:flex;flex-direction:column;overflow:auto;gap:6px}
+.mat-dock.mat-stacked>.mat-library,.mat-dock.mat-stacked>.mat-details{height:450px;min-height:300px;flex:none;overflow:auto}
+.mat-dock.mat-stacked>.mat-center{height:540px;min-height:360px;flex:none;order:-1}
+.mat-dock.mat-stacked .mat-dock-v{display:none!important}
+@media(max-width:760px){.mat-dock-reset{margin-left:0}.mat-dockbar{gap:5px}.mat-dockbar button{font-size:12px}.mat-dock .mat-preview svg{padding:7px}}
 
 .registeredGlass{max-width:900px}.registeredGlass .sheetFiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.sheetFiles label{display:flex;flex-direction:column;gap:5px;border:1px solid #596674;padding:8px}.sheetRow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #48525e;padding:8px}.sheetPreview{display:grid;grid-template-columns:minmax(200px,1fr) minmax(180px,400px);gap:12px}.sheetPreview canvas{width:100%;height:auto;image-rendering:auto;background:#20262f;border:1px solid #6c7888}.sheetPreview label{display:block;margin:8px 0}.registeredGlass textarea{width:100%}@media(max-width:700px){.registeredGlass .sheetFiles,.sheetPreview{grid-template-columns:1fr}}
 
@@ -113,7 +149,7 @@
 <nav id="wb-nav" aria-label="Project workspaces"></nav>
 <div id="wb-recovery" class="wb-recovery" hidden role="region" aria-label="Recover saved work"><span id="wb-recovery-text"></span><button id="wb-resume" class="primary">Resume saved work</button><button id="wb-discard-recovery">Start fresh</button><button id="wb-export-recovery">Export saved backup</button></div>
 <main id="wb-main" aria-label="Active workspace"></main>
-<footer class="wb-footer"><span id="wb-status" role="status" aria-live="polite">Loading local studio…</span><span id="wb-selection">No selection</span><span id="wb-storage">Local data · export backups</span></footer>
+<footer class="wb-footer"><span id="wb-status" role="status" aria-live="polite">Loading local studio…</span><span id="wb-selection">No selection</span><span id="wb-storage">Local data · export backups</span><span id="wb-build" aria-label="Workbench build">1.0.2-rc</span></footer>
 <input id="wb-file" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,.pdf,.json" hidden>
 <dialog id="wb-dialog" aria-labelledby="wb-dialog-title"><div class="wb-dialog-head"><h2 id="wb-dialog-title"></h2><button id="wb-dialog-close" aria-label="Close dialog">×</button></div><div id="wb-dialog-body"></div></dialog>
 <div id="wb-startup-message" role="status" aria-live="polite">Loading Workbench · your project stays local.</div><script type="application/json" id="wb-asset-manifest">{"exterior-day":"assets/exterior-day-5f8cb1b3b339.png","exterior-gold":"assets/exterior-gold-c469761b1ae0.png","panorama-day":"assets/panorama-day-60f872d31cf3.jpg","panorama-gold":"assets/panorama-gold-842bb56c276a.jpg","room":"assets/room-aa6697706c3b.jpg","glass-00":"assets/glass-00-5d1d810204f9.png","glass-01":"assets/glass-01-1800f042084e.png","glass-02":"assets/glass-02-1ecc36b4ad0d.png","glass-03":"assets/glass-03-6882e8999059.png","glass-04":"assets/glass-04-3bb68da8da54.png","glass-05":"assets/glass-05-ddb7f3df15e1.png","glass-06":"assets/glass-06-4560bbc7a1d3.png","glass-07":"assets/glass-07-fc7fb16edf72.png","glass-08":"assets/glass-08-5d1d810204f9.png","glass-09":"assets/glass-09-5d1d810204f9.png","glass-10":"assets/glass-10-04b327d211ef.png","glass-11":"assets/glass-11-74249b6a08c5.png","glass-12":"assets/glass-12-18e0ef6d8e38.png","glass-13":"assets/glass-13-974ef3ebdefa.png","glass-14":"assets/glass-14-eb68707b12a8.png","pdf-module":"assets/pdf-module-2221020ea508.mjs","pdf-worker":"assets/pdf-worker-51a2fd1ea47f.mjs"}</script><script>/* Trusted build-owned modules and local asset loading only. Never evaluate user/project data. */
@@ -130,7 +166,7 @@
  window.WorkbenchAssets={get,bytes,hosted};
  function status(t){let q=document.getElementById('wb-startup-message');if(q)q.textContent=t}
  const paint=()=>new Promise(r=>{let once=false;function done(){if(!once){once=true;r()}}requestAnimationFrame(()=>requestAnimationFrame(done));setTimeout(done,150)});
- async function start(){if(window.Workbench)return;const shell=[...document.querySelectorAll('body>header,body>nav,body>main,body>footer')].filter(x=>!x.inert);for(let x of shell)x.inert=true;await paint();performance.mark('workbench-core-start');try{let s=document.createElement('script');if(hosted){const p=new Promise((ok,no)=>{s.onload=ok;s.onerror=()=>no(Error('Local application bundle is unavailable. Check the complete hosted folder.'))});s.src='core.js';document.body.append(s);await p}else{s.textContent=document.getElementById('wb-core').textContent;document.body.append(s);document.getElementById('wb-core')?.remove();s.remove()}if(!window.Workbench)throw Error('The design tools could not initialize.');performance.mark('workbench-interactive');document.documentElement.dataset.wbReady='1';for(let x of shell)x.inert=false;document.getElementById('wb-startup-message')?.remove()}catch(e){status('Could not start Workbench. '+e.message);document.documentElement.dataset.wbReady='error';console.error('Workbench startup:',e)}}
+ async function start(){if(window.Workbench)return;const shell=[...document.querySelectorAll('body>header,body>nav,body>main,body>footer')].filter(x=>!x.inert);for(let x of shell)x.inert=true;await paint();performance.mark('workbench-core-start');try{let s=document.createElement('script');if(hosted){const p=new Promise((ok,no)=>{s.onload=ok;s.onerror=()=>no(Error('Local application bundle is unavailable. Check the complete hosted folder.'))});s.src='assets/core-26aa74e289cff814.js';document.body.append(s);await p}else{s.textContent=document.getElementById('wb-core').textContent;document.body.append(s);document.getElementById('wb-core')?.remove();s.remove()}if(!window.Workbench)throw Error('The design tools could not initialize.');performance.mark('workbench-interactive');document.documentElement.dataset.wbReady='1';for(let x of shell)x.inert=false;document.getElementById('wb-startup-message')?.remove()}catch(e){status('Could not start Workbench. '+e.message);document.documentElement.dataset.wbReady='error';console.error('Workbench startup:',e)}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script></body></html>
