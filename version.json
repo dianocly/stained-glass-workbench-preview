@@ -1,1 +1,1 @@
-{"version":"1.0.2-rc","edition":"sanitized preview","sourceCommit":"b55b3707f4776608e8e2e3c6a1cccdc3aead621b","core":"assets/core-26aa74e289cff814.js"}
+{"version":"1.0.13-catalogue-review","edition":"sanitized preview","sourceCommit":"7a7daca9473e01f8f77ebea3c214e57401ddfaaa","core":"assets/core-a6cd88179e784171.js","review":"Completed catalogue-only qualitative audit, physical calibration not claimed; 89/93 pass, 4 partial, 17 Crane qualitative pass"}
