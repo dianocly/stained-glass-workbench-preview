@@ -1,0 +1,1 @@
+{"version":"1.0.15-material-compatibility","edition":"sanitized preview","sourceCommit":"4f881b3c4d62750db00153c331bed06c200a1297","core":"assets/core-d7eba0e21d587376.js","review":"Compact GPU material fields; explicit render export scheduling corrected; straight-on CPU material proof fallback. Actual Intel hardware remains owner test."}
