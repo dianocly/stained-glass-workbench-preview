@@ -1,0 +1,1 @@
+{"version":"1.1.2-software-candidate","edition":"sanitized software optical test preview","sourceCommit":"b63960683488dff24fa47f964f122f5e8ee99fd1","core":"assets/core-b1e7a72a8c3ae19e.js","review":"Actual no-WebGL / no-WebGPU room optics, native CPU exports and lifecycle tested; owner CPU performance and calibrated appearance pending."}
